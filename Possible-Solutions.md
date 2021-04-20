@@ -4,4 +4,5 @@
 
 2. More Centralized
 - More Achievable
+- IPFS with an additional layer
 - Updated files are stored on a master server and updates all connected nodes with updated info each day
