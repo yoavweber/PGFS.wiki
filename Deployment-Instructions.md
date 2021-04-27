@@ -2,7 +2,7 @@
 - This wiki-page is meant for development purposes, and contains info about how a developer would deploy and set up a private IPFS-network. This information will be redundant in the end, as the program will be initiated with right variables through code. This is just a helping hand for initializing IPFS/PGFS on a developers computer
 - This file is made before program is finished and dockerized.
 
-IPFS-PORTS (FOR EASY ACCESS)<br>
+IPFS-related ports
 ```
 4001 – Communication with other nodes
 5001 – API server
