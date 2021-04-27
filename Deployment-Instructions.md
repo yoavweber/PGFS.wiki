@@ -72,7 +72,7 @@ go get -u github.com/Kubuxu/go-ipfs-swarm-key-gen/ipfs-swarm-key-gen
 This key is then used to share with all the homies that are going to be in the network.
 
 ### Bootstrapping
-Continuing on, you will need to remove all bootstrap-nodes connected to the newly initiated IPFS-network. This can be done by issuing the following command:
+Continuing on, you will need to remove all bootstrap-nodes connected to the newly initiated IPFS-network. Adding your own bootstrap node allows for the network to be private. This can be done by issuing the following command:
 ```
 ipfs bootstrap rm --all
 ```
