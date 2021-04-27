@@ -85,7 +85,7 @@ From here, you need to add your own node to your bootstrap, as well as others th
 ```
 ipfs id
 ```
-and within the "Addresses"-variable, you should find an address that looks something like 
+and within the "Addresses"-variable, you should find an address that looks something like <br>
 "/ip4/{your IP address}/tcp/4001/ipfs/{peer identity hash}". Input this value into the following code to add yourself as a bootstrap:
 ```
 ipfs bootstrap add /ip4/<your IP address>/tcp/4001/ipfs/<peer identity hash>
