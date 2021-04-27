@@ -111,7 +111,7 @@ You have now got a working local IPFS node! You are free to upload, download, vi
 ```
 ipfs swarm peers
 ```
-*NOTE: At this stage of progress, each peer needs to be manually added as bootstraps, as a DHT-table is not initialized within the main bootstrap!*
+*NOTE: At this stage of progress, the main bootstrap node is not set up as a DHT server!*
 
 # OpenStack
 - Follow this tutorial to learn how to utilize NTNU-OpenStack: https://www.ntnu.no/wiki/display/skyhigh/Using+the+webinterface
