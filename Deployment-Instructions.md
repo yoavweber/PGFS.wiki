@@ -98,7 +98,7 @@ After adding your own bootstrap, and the main bootstrap, you should be good to g
 ### Running the network
 The way this program is ran, is through daimon within screen. It is done like this:
 ```
-screen -S daimon
+screen -S PGFSdaemon
  
 * NEW SCREEN SHOULD OPEN *
 
@@ -110,7 +110,7 @@ You have now got a working local IPFS node! You are free to upload, download, vi
 ```
 ipfs swarm peers
 ```
-*NOTE: At this stage of progress, each peer needs to be manually added, as a DHT-table is not initialized within the main bootstrap!*
+*NOTE: At this stage of progress, each peer needs to be manually added as bootstraps, as a DHT-table is not initialized within the main bootstrap!*
 
 # OpenStack
 - Follow this tutorial to learn how to utilize NTNU-OpenStack: https://www.ntnu.no/wiki/display/skyhigh/Using+the+webinterface
