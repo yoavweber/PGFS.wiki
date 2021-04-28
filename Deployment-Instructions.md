@@ -116,7 +116,7 @@ ipfs swarm peers
 *NOTE: At this stage of progress, the main bootstrap node is not set up as a DHT server!*
 
 # OpenStack
-- Follow this tutorial to learn how to utilize NTNU-OpenStack: https://www.ntnu.no/wiki/display/skyhigh/Using+the+webinterface
+- Follow this tutorial to learn how to utilize and set up an NTNU-OpenStack Instance: https://www.ntnu.no/wiki/display/skyhigh/Using+the+webinterface
 - <b>Important!</b> In addition to all information provided in the tutorial located at ntnu.no/wiki, remember to add the following security groups to make sure the instance is going to behave as expected:
 ```
 SSH
