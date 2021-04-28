@@ -27,17 +27,19 @@ Then, edit the profile-file:
 ```
 sudo nano ~/.profile
 ```
-Append the following to the ".profile"-file and save it (the {some directory} is referring to where the GOPATH should be for the installation):
+Append the following to the bottom of the ".profile"-file and save it 
+<br>(<some directory> is referring to where the GOPATH should be for the installation):
 ```
-export GOPATH=$HOME/{some directory}
+export GOPATH=$HOME/<some directory>
 export PATH=$PATH:/usr/local/go/bin:$GOPATH/bin
 ```
-To make sure golang is set up correctly, try running this command:
+After adding this to the file, and saving, golang should be successfully installed!<br>
+To make sure golang is installed and set up correctly, try running this command:
 ```
 go version
 ```
 you should get a return value of "go version go1.16.3 linux/amd64".
-<br> Now, Golang should be set up properly, and we are ready for the next step.
+<br> Now, golang should be set up properly, and we are ready for the next step.
 
 ### Install IPFS
 
