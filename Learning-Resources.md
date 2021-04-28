@@ -20,3 +20,8 @@ https://simpleaswater.com/ipfs-cluster-twitter-pinbot/
 IPFS versioning:
 https://ethereum.stackexchange.com/questions/63109/ipfs-versioning-how-to-get-all-files-from-the-ipfs-key
 
+
+----
+Relevant IPFS repo
+[GitHub - ipfs/go-ipfs-cmds: IPFS commands package](https://github.com/ipfs/go-ipfs-cmds)
+
