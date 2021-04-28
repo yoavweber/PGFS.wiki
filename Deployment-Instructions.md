@@ -10,7 +10,7 @@ IPFS-related ports
 ```
 
 # Linux (Ubuntu)
-### Install Golang using only CLI: <br>
+### Step 1: Install Golang using only CLI: <br>
 Run the following commands to install the latest (as per 27.04.2021) version of Golang:
 ```
 cd ~
@@ -41,7 +41,7 @@ go version
 you should get a return value of "go version go1.16.3 linux/amd64".
 <br> Now, golang should be set up properly, and we are ready for the next step.
 
-### Install IPFS
+### Step 2: Install IPFS
 
 ```
 wget https://dist.ipfs.io/go-ipfs/v0.4.18/go-ipfs_v0.4.18_linux-amd64.tar.gz
@@ -52,7 +52,7 @@ ipfs version
 ```
 IPFS should now be initialized on your computer!
 
-### Creating a private network
+### Step 3: Creating a private network
 For this project you can initiate the swarm-key by:
 ```
 touch $HOME/.ipfs/swarm.key
@@ -73,7 +73,7 @@ go get -u github.com/Kubuxu/go-ipfs-swarm-key-gen/ipfs-swarm-key-gen
 ```
 This key is then used to share with all the homies that are going to be in the network.
 
-### Bootstrapping
+### Step 4: Bootstrapping
 Continuing on, you will need to remove all bootstrap-nodes connected to the newly initiated IPFS-network. Adding your own bootstrap node allows for the network to be private. This can be done by issuing the following command:
 ```
 ipfs bootstrap rm --all
@@ -98,7 +98,7 @@ In the case of the project main bootstrap, this is what it looks like:
 ```
 After adding your own bootstrap, and the main bootstrap, you should be good to go!
 
-### Running the network
+### Step 5: Running the network
 The way this program is ran, is through daimon within screen. It is done like this:
 ```
 screen -S PGFSdaemon
