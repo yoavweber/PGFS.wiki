@@ -22,6 +22,8 @@ https://ethereum.stackexchange.com/questions/63109/ipfs-versioning-how-to-get-al
 
 
 ----
-Relevant IPFS repo
+Relevant IPFS repo: 
 [GitHub - ipfs/go-ipfs-cmds: IPFS commands package](https://github.com/ipfs/go-ipfs-cmds)
 
+### Cli
+https://github.com/ipfs/go-ipfs/tree/master/core/commands
