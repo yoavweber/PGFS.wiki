@@ -6,7 +6,7 @@ create a IPFS storage system that is capable to retrieve the IGC file base on th
 
 * The system would only accept IGC file
 * The user would be able to retrieve the files based on the name of the file creator
-* The system should be docrize 
+* The system should be dockerize 
 
 
 
