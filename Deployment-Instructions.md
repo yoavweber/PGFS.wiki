@@ -97,7 +97,7 @@ ipfs bootstrap add /ip4/<your IP address>/tcp/4001/ipfs/<peer identity hash>
 ```
 In the case of the project main bootstrap, this is what it looks like:
 ```
-/ip4/10.212.137.178/tcp/4001/ipfs/12D3KooWDHfFVgZqgRBQRDkYVm9hV8KE6EiaDLTgobHWYn7M62tq
+ipfs bootstrap add /ip4/10.212.137.178/tcp/4001/ipfs/12D3KooWHVUPwkP6tRGNcAKSEG3hx9Vf1BcsdqaAfaBmsdmZRfPV
 ```
 This bootstrap (server-node) is deployed on OpenStack within the NTNU-network. <br> At this stage, the PGFS-program works internally within NTNU-networks. If you want to use the PGFS-code for yourself, please make your own server-node, and set this as bootstrap for all connected nodes (including yourself (server-node))!
 After adding your own bootstrap, or the main project-bootstrap, you should be good to go!
