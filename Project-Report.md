@@ -31,6 +31,26 @@ Getting to know IPFS on a deep level was both challenging and rewarding, and it 
 ### Total work hours
 For this project, a high focus on collaboration has been prioritized. For every week of the project period, the group has had 6-10 hours of collaborative work (usually 2-3 sessions per week). The sessions have mostly happened physically (on campus) and each session usually has had a specific purpose (some sprints, some commune problem solving). In addition to these teamwork-sessions, we also split some work to work on an individual basis, to increase the learning-outcome per individual group member. ----put some more later, but ground work has been laid ;)
 
+## Implementation
+### Forked go-ipfs
+* changes to add function  
+* attempts at a searching algorithm
+### Node types
+* Server
+* Sender
+* Reciever
+### Dependencies
+* Go
+* IPFS
+* IPFS parser?
+### Docker
+* Describe our dockerfile choices
+* Describe our docker compose file choices
+* Tutorial on how to prepare a demo (Demo is prepared by default, this is simply meant to help provide a better understanding of what the demo does)
+### Demo
+* How to run the demo
+* Not sure how one would do it on a server, but you have to just be in the repo directory and type "docker compose up", docker will then download the relevant containers if you do not have them in your local docker repo and run the demo
+
 ## Further Development
 
 
