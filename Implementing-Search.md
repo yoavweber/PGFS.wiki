@@ -1,7 +1,7 @@
 One of the pain points in using IPFS for a standard user is the ability to search for files. In our project, we tried to implement a search feature. Although we didn't manage to implement one, We did an extensive research to understand how to implement search on IPFS. In the following document We would present:
-* Current search sultion
-* the approaches we took to try and implmenet the search, why the failed 
-* Future steps  
+* Current search solution
+* the approaches we took to try and implmenet the search and why it failed 
+* Future steps - how would we implmenet the search  
 
 
 # Similar solutions
@@ -10,6 +10,7 @@ We managed to find only one search implemntation for IPFS: [IPFS-serach](https:/
 2. The crawler is adding the file CID to a hash queue, which is processed to distinguish between files and directories
 3. The files are sent to Apache-Tika service, which extracts the metadata from the file
 4. The extracted information of the crawled files will be stored on Elasticsearch(https://www.elastic.co/elasticsearch/) to be indexed and be available to search for the public
+
 
 # Steps we took
 ### 1. Manipulating DHT
@@ -50,17 +51,17 @@ Creating a text file that would contain the keyword as a key and a list of all r
 
 ### Why it did not work
 There is not much information about DNSLink and its integration with IPFS. We could not find any information on how to create a TXT record in IPFS, and even the [official DNSLink documentation](https://dnslink.io/update
-) didn't have this information. I also tried to ask in the IPFS IRC channel, but unfortunately didn't get any response.
+) didn't have this information. We also tried to ask in the IPFS IRC channel, but unfortunately didn't get any response.
 
 Another problem was with IPNS, only the node that created the IPNS entry could update it. We found out about in a [github thread](https://github.com/ipfs/go-ipfs/issues/5967). This means that only one node in the network would be responsible for the routing file, and therefore would create a single point of failure.
 
 
 
-# Steps to go*
-Although we didn't manage to implement the search, given more time 
+#  Future steps - how would we implmenet the search  
+Although we didn't manage to implement the search feature, we have an idea on how to do so in the future, which is mainly based on a scientific paper.
 ### Siva - IPFS Search Engine
 During our research, We came across a scientific paper called "Siva" which proposes a possible solution on how to implement search on IPFS.
-The proposGitHub - ipfs/go-ipns: Utilities for creating, parsing, and validating IPNS recordsed solution by Siva was to create an inverted index of keywords called search-index, for the published content. Every peer in the network would participate in building and maintaining the inverted index for the files shared over IPFS. The search index would be stored in a separate DHT. Each peer would store a portion of the search index to improve the search efficiency. Adding a file would work in the following way:
+The proposed solution was to create an inverted index of keywords called search-index, for the published content. Every peer in the network would participate in building and maintaining the inverted index for the files shared over IPFS. The search index would be stored in a separate DHT. Each peer would store a portion of the search index to improve the search efficiency. Adding a file would work in the following way:
 1. The metadata of the file would be extracted from the file
 2. After metadata extraction, if the added file is a text file, the text content is analyzed using
 3. When the metadata and the weighted keyword list are generated, the CID of the processed file with its list of representative keywords and metadata is sent to the corresponding peers to be inserted/updated in their search-index DHT portion.
