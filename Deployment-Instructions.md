@@ -34,7 +34,11 @@ Append the following to the bottom of the ".profile"-file and save it
 export GOPATH=$HOME/<some directory>
 export PATH=$PATH:/usr/local/go/bin:$GOPATH/bin
 ```
-After adding this to the file, and saving, golang should be successfully installed!<br>
+After adding this to the file, and saving, you need to update your source to match your profile. This is done using:
+```
+source ~/.profile
+```
+Golang should now be successfully installed!<br>
 To make sure golang is installed and set up correctly, try running this command:
 ```
 go version
