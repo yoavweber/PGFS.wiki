@@ -52,7 +52,8 @@ Run the following commands in Terminal:
 ```
 wget https://dist.ipfs.io/go-ipfs/v0.8.0/go-ipfs_v0.8.0_linux-amd64.tar.gz
 tar xvfz go-ipfs_v0.8.0_linux-amd64.tar.gz
-sudo mv go ipfs/ipfs /usr/local/bin/ipfs
+cd go-ipfs
+sudo bash install.sh
 ipfs init
 ipfs version
 ```
