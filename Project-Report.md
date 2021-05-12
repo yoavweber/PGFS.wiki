@@ -1,7 +1,10 @@
 # PGFS Project Report
 ## Abstract
-
+Short summary of the conclusion!
 ## Introduction
+
+## IPFS
+Here goes an explanation of what IPFS truly is, in the eyes of the researcher (i.e. us!)
 
 ## Development
 ### Original Project Plan
@@ -29,6 +32,7 @@ Getting to know IPFS on a deep level was both challenging and rewarding, and it 
 For this project, a high focus on collaboration has been prioritized. For every week of the project period, the group has had 6-10 hours of collaborative work (usually 2-3 sessions per week). The sessions have mostly happened physically (on campus) and each session usually has had a specific purpose (some sprints, some commune problem solving). In addition to these teamwork-sessions, we also split some work to work on an individual basis, to increase the learning-outcome per individual group member. ----put some more later, but ground work has been laid ;)
 
 ## Further Development
+
 
 ## Conclusion
 
