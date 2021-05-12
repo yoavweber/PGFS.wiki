@@ -1,16 +1,17 @@
-One of the pain points in using IPFS for a standard user is the ability to search for files. In our project, we tried to implement a search feature. Although we didn't manage to implement one, I would present our working process, and possible steps for the feature.
+One of the pain points in using IPFS for a standard user is the ability to search for files. In our project, we tried to implement a search feature. Although we didn't manage to implement one, We did an extensive research to understand how to implement search on IPFS. In the following document We would present:
+* Current search sultion
+* the approaches we took to try and implmenet the search, why the failed 
+* Future steps  
 
-* search for to show a use case
-* to be available as a small scale repo
 
 # Similar solutions
-We managed to find only one search solution of IPFS: IPFS-serach*(https://github.com/ipfs-search/ipfs-search). IPFS is a centralized search engine that crawls the network by taking advantage of IPFS logs to monitor the file add events for other peers. It works in the following way:
+We managed to find only one search implemntation for IPFS: [IPFS-serach](https://github.com/ipfs-search/ipfs-search). IPFS-search is a centralized search engine that crawls the network by taking advantage of IPFS logs to monitor the file add events for other peers. It works in the following way:
 1. ipfs-search monitor the DHT record update add file event
 2. The crawler is adding the file CID to a hash queue, which is processed to distinguish between files and directories
 3. The files are sent to Apache-Tika service, which extracts the metadata from the file
 4. The extracted information of the crawled files will be stored on Elasticsearch(https://www.elastic.co/elasticsearch/) to be indexed and be available to search for the public
 
-# Working Process
+# Steps we took
 ### 1. Manipulating DHT
 #### Understanding DHT
 IPFS uses DHT as a fundamental component of the content routing system. It maps what the user is looking for to the peer that is storing the content. There are 3 types of key-value pairing:
@@ -24,6 +25,8 @@ IPFS uses DHT as a fundamental component of the content routing system. It maps 
 Knowing that the DHT is storing the content, we tried to manipulate the DHT implementation to store a search index, so once we would query the DHT by name**, we would get all of the files that are related to this problem.
 At first, we try manipulating the DHT using the CLI commands, but they didn't support putting arbitrary values in the DHT. Therefore, we tried to modify the DHT implementation from the codebase.
 
+
+
 #### Why it did not work
 The major problem with this approach was that the DHT implementation(Add link) was outside of the IPFS main repository, as part of the  libp2p project. For the short time that we had to complete the project, we decided it would not make sense to modify the implementation of another library. 
 
@@ -36,7 +39,7 @@ Unfortunately,z currently the IPFS API does not allow this kind of request.
 ** add maybe about the logging solution
 
 ### 3. IPNS and DNS Link
-### What is IPNS
+#### What is IPNS
 IPNS stands for interplanetary name system. IPFS files are immutable, meaning that every time a node would update a file, it would generate a new CID. IPNS solves this issue, it is a pointer to the current version of a file.
 
 #### What is DNSLink
@@ -46,15 +49,18 @@ DNSLink allows a user to store a link using any DNS domain name in a TXT record 
 Creating a text file that would contain the keyword as a key and a list of all related CID as values and relate it to an IPNS link which is stored in the DHT.
 
 ### Why it did not work
-There is not much information about DNSLink and its integration with IPFS. We could not find any information on how to create a TXT record in IPFS, and even the official DNSLink documentation didn't have this information.
+There is not much information about DNSLink and its integration with IPFS. We could not find any information on how to create a TXT record in IPFS, and even the [official DNSLink documentation](https://dnslink.io/update
+) didn't have this information. I also tried to ask in the IPFS IRC channel, but unfortunately didn't get any response.
 
-Another problem was with IPNS, as far as we understood(attach link to resource), only the node that created the IPNS entry could update it. This means that only one node in the network would be responsible for the routing file, and therefore would create a single point of failure(explain why)
-https://dnslink.io/update
+Another problem was with IPNS, only the node that created the IPNS entry could update it. We found out about in a [github thread](https://github.com/ipfs/go-ipfs/issues/5967). This means that only one node in the network would be responsible for the routing file, and therefore would create a single point of failure.
+
+
 
 # Steps to go*
-### IPFS Search Engine
-During our research, We came across a scientific paper called "Siva" which proposes a possible solution on how to implement search on IPFS**.
-The proposed solution by Siva was to create an inverted index of keywords called search-index, for the published content. Every peer in the network would participate in building and maintaining the inverted index for the files shared over IPFS. The search index would be stored in a separate DHT. Each peer would store a portion of the search index to improve the search efficiency. Adding a file would work in the following way:
+Although we didn't manage to implement the search, given more time 
+### Siva - IPFS Search Engine
+During our research, We came across a scientific paper called "Siva" which proposes a possible solution on how to implement search on IPFS.
+The proposGitHub - ipfs/go-ipns: Utilities for creating, parsing, and validating IPNS recordsed solution by Siva was to create an inverted index of keywords called search-index, for the published content. Every peer in the network would participate in building and maintaining the inverted index for the files shared over IPFS. The search index would be stored in a separate DHT. Each peer would store a portion of the search index to improve the search efficiency. Adding a file would work in the following way:
 1. The metadata of the file would be extracted from the file
 2. After metadata extraction, if the added file is a text file, the text content is analyzed using
 3. When the metadata and the weighted keyword list are generated, the CID of the processed file with its list of representative keywords and metadata is sent to the corresponding peers to be inserted/updated in their search-index DHT portion.
@@ -62,4 +68,7 @@ The proposed solution by Siva was to create an inverted index of keywords called
 ### Caching
 When a peer would ake a query search, the hash of the query and part of the result is stored in a form of a database file(An example for potential db can be OrbitDB) by the issuer node, then it will be served again to other peers who query for the same key-words.
 
-....  
+
+
+# Refrences
+##IPNS
