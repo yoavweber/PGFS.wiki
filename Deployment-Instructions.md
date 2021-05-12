@@ -102,12 +102,16 @@ ipfs bootstrap add /ip4/<your IP address>/tcp/4001/ipfs/<peer identity hash>
 ```
 In the case of the project main bootstrap, this is what it looks like:
 ```
-ipfs bootstrap add /ip4/10.212.139.99/tcp/4001/ipfs/12D3KooWCgr2g9T6BuN3NYsCtjDFAFNExzfpLy5K6EpUiuoy7EuK
+ipfs bootstrap add /ip4/10.212.139.99/tcp/4001/ipfs/12D3KooWJ9Rc8fUUkjSmCm1yUibKuB6uXyNAn47MJF1ZbbT27frP
 ```
 This bootstrap (server-node) is deployed on OpenStack within the NTNU-network. <br> At this stage, the PGFS-program works internally within NTNU-networks. If you want to use the PGFS-code for yourself, please make your own server-node, and set this as bootstrap for all connected nodes (including yourself (server-node))!
 After adding your own bootstrap, or the main project-bootstrap, you should be good to go!
 
 ### Step 5: Running the network
+First, to run the program, you should force it to be private. This is done by running the command:
+```
+export LIBP2P_FORCE_PNET=1
+```
 The way this program is ran, is through daemon with screen. It is done like this:
 ```
 screen -S PGFSdaemon
