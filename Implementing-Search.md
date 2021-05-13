@@ -1,3 +1,4 @@
+# Implementing Search 
 
 One of the pain points in using IPFS for a standard user is the ability to search for files. In our project, we tried to implement a search feature. Although we didn't manage to implement one, We did extensive research to understand how to implement search on IPFS. In the following document We would present:
 * Current Implementation of search in IPFS
@@ -14,6 +15,8 @@ IPFS-search is a centralized search engine that crawls the network by taking adv
 3. The files are sent to Apache-Tika service, which extracts the metadata from the file
 4. The extracted information of the crawled files will be stored on Elasticsearch(https://www.elastic.co/elasticsearch/) to be indexed and be available to search for the public
 
+
+We decided not to use IPFS-search as a solution since the solution is centralized, and we wanted to explore more decentralized solutions.
 
 
 # Search Implemntation Road Map
@@ -41,8 +44,8 @@ Another reason that held us back was the effects that such change could take on 
 ### 2. Retrieve all the files from the network
  We decided to explore the possibility of simply querying all of the files, and give the client the responsibility of filtering the files and retrieving the right content Although this approach would not be scalable on a large IPFS network, it might work for a small-scale project.
 
-Unfortunately, currently, the IPFS API does not allow this kind of request.  
-** add maybe about the logging solution
+ #### Why it did not work
+Unfortunately, currently, the IPFS API does not allow this kind of request. We could have to parse the IPFS logs and find the add events, but we do so due to time limitations. 
 
 ### 3. IPNS and DNSLink
 The last step we took was to try to use IPFS name system to implement the search.
@@ -59,7 +62,7 @@ Creating a text file that would contain the keyword as a key and a list of all r
 There is not much information about DNSLink and its integration with IPFS. We could not find any information on how to create a TXT record in IPFS, and even the [official DNSLink documentation](https://dnslink.io/update
 ) didn't have this information. We also tried to ask in the IPFS IRC channel, but unfortunately didn't get any response.
 
-Another problem was with IPNS, only the node that created the IPNS entry could update it. We found out about in a [github thread](https://github.com/ipfs/go-ipfs/issues/5967). This means that only one node in the network would be responsible for the routing file, and therefore would create a single point of failure.
+Another problem was with IPNS, only the node that created the IPNS entry could update it. We found out about it in a [github thread](https://github.com/ipfs/go-ipfs/issues/5967). This means that only one node in the network would be responsible for the routing file, and therefore would create a single point of failure.
 
 
 #  Future steps - how would we implement the search  
