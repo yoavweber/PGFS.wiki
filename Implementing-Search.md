@@ -1,13 +1,12 @@
-# Implementing Search 
 
-One of the pain points in using IPFS for a standard user is the ability to search for files. In our project, we tried to implement a search feature. Although we didn't manage to implement one, We did an extensive research to understand how to implement search on IPFS. In the following document We would present:
+One of the pain points in using IPFS for a standard user is the ability to search for files. In our project, we tried to implement a search feature. Although we didn't manage to implement one, We did extensive research to understand how to implement search on IPFS. In the following document We would present:
 * Current Implementation of search in IPFS
-* The approaches we took and why it failed 
-* Future steps - how would we implmenet the search  
+* The approaches we took and why they failed 
+* Future steps - how would we implement the search  
 
 
 # Search on IPFS
-We managed to find only one search implemntation for IPFS: [IPFS-serach](https://github.com/ipfs-search/ipfs-search). 
+We managed to find only one search implementation for IPFS: [IPFS-serach](https://github.com/ipfs-search/ipfs-search). 
 
 IPFS-search is a centralized search engine that crawls the network by taking advantage of IPFS logs to monitor the file add events for other peers. It works in the following way:
 1. ipfs-search monitor the DHT record update add file event
@@ -42,11 +41,11 @@ Another reason that held us back was the effects that such change could take on 
 ### 2. Retrieve all the files from the network
  We decided to explore the possibility of simply querying all of the files, and give the client the responsibility of filtering the files and retrieving the right content Although this approach would not be scalable on a large IPFS network, it might work for a small-scale project.
 
-Unfortunately, currently the IPFS API does not allow this kind of request.  
+Unfortunately, currently, the IPFS API does not allow this kind of request.  
 ** add maybe about the logging solution
 
 ### 3. IPNS and DNSLink
-The last step we took was try to use IPFS name system to implement the search.
+The last step we took was to try to use IPFS name system to implement the search.
 #### What is IPNS
 IPNS stands for interplanetary name system. IPFS files are immutable, meaning that every time a node would update a file, it would generate a new CID. IPNS solves this issue, it is a pointer to the current version of a file.
 
@@ -63,7 +62,7 @@ There is not much information about DNSLink and its integration with IPFS. We co
 Another problem was with IPNS, only the node that created the IPNS entry could update it. We found out about in a [github thread](https://github.com/ipfs/go-ipfs/issues/5967). This means that only one node in the network would be responsible for the routing file, and therefore would create a single point of failure.
 
 
-#  Future steps - how would we implmenet the search  
+#  Future steps - how would we implement the search  
 Although we didn't manage to implement the search in our project, we have an idea on how to do so in the future, which is mainly based on a scientific paper.
 ### Siva - IPFS Search Engine
 During our research, We came across a scientific paper called "Siva" which proposes a possible solution on how to implement search on IPFS.
@@ -73,7 +72,7 @@ The proposed solution was to create an inverted index of keywords called search-
 3. When the metadata and the weighted keyword list are generated, the CID of the processed file with its list of representative keywords and metadata is sent to the corresponding peers to be inserted/updated in their search-index DHT portion.
 
 #### Caching
-Siva also proposing to implement a chaching, to improve the search preformance.
+Siva also proposing to implement caching, to improve the search performance.
 When a peer would ake a query search, the hash of the query and part of the result is stored in a form of a database file(An example for potential db can be OrbitDB) by the issuer node, then it will be served again to other peers who query for the same key-words.
 
 
@@ -87,7 +86,7 @@ When a peer would ake a query search, the hash of the query and part of the resu
 [A Brief Overview of Kademlia, and its use in various decentralized platforms \| by Kevin Leffew | Coinmonks | Medium](https://medium.com/coinmonks/a-brief-overview-of-kademlia-and-its-use-in-various-decentralized-platforms-da08a7f72b8f)
 
 ## IPNS
-[How to add site to IPFS and IPNS. IPFS allows to place p2p content inside… \| by Jonybang | Coinmonks | Medium](https://medium.com/coinmonks/how-to-add-site-to-ipfs-and-ipns-f121b4cfc8ee)
+[How to add a site to IPFS and IPNS. IPFS allows to place p2p content inside… \| by Jonybang | Coinmonks | Medium](https://medium.com/coinmonks/how-to-add-site-to-ipfs-and-ipns-f121b4cfc8ee)
 
 [Private IPFS Networks \| MRH.io - Mark Robert Henderson](https://mrh.io/ipfs-private-networks/)
 [GitHub - ipfs/go-ipns: Utilities for creating, parsing, and validating IPNS records](https://github.com/ipfs/go-ipns)
