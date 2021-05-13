@@ -2,6 +2,9 @@
 ## Abstract
 Short summary of the conclusion!
 ## Introduction
+The world of Cloud Technologies is vast and contain prospects and concepts geared towards the future of computing. Today, Cloud Technologies are used for many purposes, many of which you most probably interact with multiple times per day. **CAN MAYBE ADD SOME MORE EXTRAVAGANT BS HERE** <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+For the spring semester of PROG2005 - Cloud Technologies, we were tasked with issuing and solving problems within the realm of Cloud Technologies as a project. The group chose a topic that is forward-thinking, and most probably, in 10 years, will be a part of your daily life. Decentralization is a crucial step we must take to make sure the internet stays private and accessible. <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+ IPFS is a protocol which has decentralization as the main-point of focus. Keeping with the theme of decentralization, the group wanted to create a new application for a specific group that utilized this protocol. That way, we could create a new, future-proof, program that does not rely on third-parties or big corporations. Decentralization is about collaboration, and the networks built upon the prospect of this topic grow with the users. <br> We set out to explore and expand our knowledge within the decentralized IPFS protocol, and develop an application that utilized the knowledge we had gained. This project report serves as documentation of how the project was executed. It is a demonstration of our knowledge within this new concept, and how we utilized this newfound knowledge to develop an OpenSource-ready, completely decentralized passion-project.
 
 ## IPFS
 Here goes an explanation of what IPFS truly is, in the eyes of the researcher (i.e. us!)
@@ -79,10 +82,10 @@ The purpose of the demo is to demonstrate the communication of IPFS nodes on the
 | --- | --- | --- |
 | d | e | f |
 
-(a. Sender and Reciever node establishes a connection with Server node,
- b. Sender node uploads a file, informing the Server node,
- c. Reciever node queries the Server node for file,
- d. Server node returns reference and location of file to Reciever node,
+(a. Sender and Reciever node establishes a connection with Server node, <br>
+ b. Sender node uploads a file, informing the Server node, <br>
+ c. Reciever node queries the Server node for file, <br>
+ d. Server node returns reference and location of file to Reciever node, <br>
  e. Reciever node requests file at given location, f. Sender node returns request transfers file to Reciever node)
 
 ### Node types
@@ -115,7 +118,7 @@ Docker compose allows us to run these images as containers simultaneously. In th
 
 ### How to run
 
-This requires Go and docker to be installed on your machine. To run the demo from your IDE, create a new project of a forked version of the project. Open a terminal at the location of your local project repository. Make sure you have the latest images available by calling &quot;docker compose pull&quot;. When the latest version of the images has been pulled you can run the demo by calling &quot;docker compose up&quot;. After all the containers have finished their execution, don&#39;t forget to clean up your docker environment by calling &quot;docker compose down&quot;. A guide on how to run the demo on a ubuntu instance can be found in the project repo wiki.
+This project requires golang and docker to be installed on your machine. To run the demo from your local IDE, create a new project of a cloned/forked version of the project. Open a terminal at the location of your local project repository. Make sure you have the latest images available by calling &quot;docker compose pull&quot;. When the latest version of the images has been pulled you can run the demo by calling &quot;docker compose up&quot;. After all the containers have finished their execution, don&#39;t forget to clean up your docker environment by calling &quot;docker compose down&quot;. A guide on how to run the demo on a ubuntu instance can be found in the project repo wiki.
 
 ## Further Development
 
