@@ -32,24 +32,90 @@ The learning outcome for this project has been immense. Getting to know enitrely
 For this project, a high focus on collaboration has been prioritized. For every week of the project period, the group has had 6-12 hours of collaborative work (usually 2-3 sessions per week). The sessions have mostly happened physically (on campus) and each session usually has had a specific purpose (some sprints, some commune problem solving). In addition to these teamwork-sessions, we also split some work to work on an individual basis. This decision was made to increase the learning-outcome per individual group member for the project. The total time spent on the project for each group member, including individual work, averages at 15 hours per week.
 
 ## Implementation
+
 ### Forked go-ipfs
-* changes to add function  
-* attempts at a searching algorithm
-### Node types
-* Server
-* Sender
-* Reciever
+
+**Yoav will write this part**
+
 ### Dependencies
-* Go
-* IPFS
-* IPFS parser?
-### Docker
-* Describe our dockerfile choices
-* Describe our docker compose file choices
-* Tutorial on how to prepare a demo (Demo is prepared by default, this is simply meant to help provide a better understanding of what the demo does)
+
+#### Go
+
+The project is written in the Go programming language and as a result requires golang to be installed and $GOPATH to be defined.
+
+#### IPFS
+
+IPFS is the backbone of this project. The IPFS protocol allows us to create decentralized networks of file systems. We use the Go implementation called go-ipfs, found at [go-ipfs](https://github.com/ipfs/go-ipfs). We also utilize a specialized version of this repository. This can be found at [go-pgfs](https://github.com/yoavweber/go-pgfs) , where all dependencies from the original library of ipfs is kept. With go-ipfs we can access the functionalities of IPFS such as; node creation, content sending &amp; receiving, peer communication, etc. just as through the CLI. With go-pgfs we are able to limit the file transfer to a set file-format.
+
+#### IGC parser (to be implemented)
+
+To display IGC files in a human readable format and write metadata used in searching (TBI), the project uses an IGC file parser called go-igc found at [go-igc](https://github.com/igcfs/go-igc).
+
+### Structure
+
+#### Files
+
+The project contains all the necessary files including the main.go, go.sum, go.mod, .gitignores, dockerfiles &amp; readme.md files. The main is split into 3 separate classes, each with its own folder and dockerfile. This is for the purposes of demonstration, which is discussed in more details below.
+
+#### Functions
+
+Helper functions are found within the folders of the project, each containing functions allowing for node &amp; repo creation, file uploading &amp; receiving as well as connecting to peers &amp; network communication.
+
+#### Global
+
+The folder called &quot;global&quot; contains various variables, including global ones and ones used for demo. The swarm key used to connect to the private network can also be found in this folder.
+
+#### Local repository
+
+If a node started by running main.go does not have a repo initialized, one is initialized at the global RepoPath. This is a standard .ipfs repository with a swarm.key copied over from the &quot;global&quot; folder.
+
 ### Demo
-* How to run the demo
-* Not sure how one would do it on a server, but you have to just be in the repo directory and type "docker compose up", docker will then download the relevant containers if you do not have them in your local docker repo and run the demo
+
+The purpose of the demo is to demonstrate the communication of IPFS nodes on the same private network, using a forked version of go-ipfs called [go-pgfs]([https://github.com/yoavweber/go-pgfs](https://github.com/yoavweber/go-pgfs)). This demo consists of a composed docker instance with 3 containers. One acting as the &quot;server&quot; or bootstrap, another as a file &quot;sender&quot;, or rather uploader, referencing the file, and a &quot;receiver&quot; node to act as the file query recipient. The demo showcases the changes in the go-pgfs repository, as well as demonstrating file sharing and how inbound and outbound connections are established to achieve this. The structure of the network looks like this upon runtime:
+
+***IMAGES OF DEMO NODES AND RELATIONS GONNA GO HERE***
+
+| a | b | c |
+| --- | --- | --- |
+| d | e | f |
+
+(a. Sender and Reciever node establishes a connection with Server node,
+ b. Sender node uploads a file, informing the Server node,
+ c. Reciever node queries the Server node for file,
+ d. Server node returns reference and location of file to Reciever node,
+ e. Reciever node requests file at given location, f. Sender node returns request transfers file to Reciever node)
+
+### Node types
+
+#### Server
+
+The server node is responsible for being the communication node between the sender and receiver node, it can be also referred to as the bootstrap/master node. It starts up without establishing any outbound connections and waits for the other nodes to connect. This node is set to be a DHT server node, meaning that whenever an inbound established connection updates its DHT references (uploads a file, or joins the network for the first time), the server node updates its own DHT allowing other nodes in the network to access the file. It is the node which must finish execution, thereby shutting off its daemon, last.
+
+#### Sender
+
+The sender node attempts to upload several files to showcase the functionality, it is meant to be the &quot;provider&quot; node, publishing a file, and advertising its availability. The node starts up by establishing an outbound connection to the server (bootstrap) node. It attempts to upload a file of format &quot;.txt&quot; which fails because of the format filter. It then attempts to upload a file of format &quot;.igc&quot; and succeeds. When the file is uploaded successfully a reference to it is made in the sender node&#39;s DHT and the server (bootstrap) node is informed about it. The sender node keeps the connection alive with the server node, as it is the only one containing a copy of the file. The sender node must assure it does not finish execution (shutting off its daemon) before the receiver file retrieves the uploaded content.
+
+#### Reciever
+
+The receiver node demonstrates the ability of the network to indirectly discover each other and send files through direct communication. This node starts up by establishing an outbound connection with the server (bootstrap) node, before attempting to retrieve a file from the network after a short period of waiting (to assure deterministic order). After retrieving the file, the node stops execution, shutting off its daemon.
+
+It is preferable that the node does not try to query the file before it is uploaded by the sender node. In theory though, the receiver node&#39;s query would be pending until the sender node&#39;s file reference propagates throughout the network, after which the file would be requested and received, posing no problems.
+
+### Docker
+
+To be able to run our code as separate nodes in a controlled and isolated way we have utilized docker. Dockeraztion of the code repo allows us to save the code as images. These images reflect a particular state of the repo, meaning we can create multiple images each serving a different purpose in the demonstration. The dockerfile configuration in use is standard:
+
+***IMAGE OF DOCKERFILE IS GONNA GO HERE***
+
+***IMAGE OF DOCKER COMPOSE IS GONNA GO HERE***
+
+The docker first defines a lightweight linux instance called Alpine to use as the code environment. After which it installs the needed packages onto the Alpine instance. It then defines the working directory and populates the module cache. It downloads all the necessary dependencies and build&#39;s the main.go file, before running main.
+
+Docker compose allows us to run these images as containers simultaneously. In the docker-compose.yml file we can define helpful things that determine how this environment is run. In our docker compose file we define 3 nodes serving our demonstration purposes. For each of the service we also define build configuration, something which is not used in the demonstration as images are gathered from docker hub, but something might be of use later. We also define the port set up of each of the services, exposing and binding a port for each of them, allowing for communication outside of the network. This also is commented out as our demonstration contains only local communication between the 3 containers.
+
+### How to run
+
+This requires Go and docker to be installed on your machine. To run the demo from your IDE, create a new project of a forked version of the project. Open a terminal at the location of your local project repository. Make sure you have the latest images available by calling &quot;docker compose pull&quot;. When the latest version of the images has been pulled you can run the demo by calling &quot;docker compose up&quot;. After all the containers have finished their execution, don&#39;t forget to clean up your docker environment by calling &quot;docker compose down&quot;. A guide on how to run the demo on a ubuntu instance can be found in the project repo wiki.
 
 ## Further Development
 
