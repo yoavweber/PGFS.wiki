@@ -7,7 +7,7 @@ For the spring semester of PROG2005 - Cloud Technologies, we were tasked with is
  IPFS is a protocol which has decentralization as the main-point of focus. Keeping with the theme of decentralization, the group wanted to create a new application for a specific group that utilized this protocol. That way, we could create a new, future-proof, program that does not rely on third-parties or big corporations. Decentralization is about collaboration, and the networks built upon the prospect of this topic grow with the users. <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; We set out to explore and expand our knowledge within the decentralized IPFS protocol, and develop an application that utilized the knowledge we had gained. This project report serves as documentation of how the project was executed. It is a demonstration of our knowledge within this new concept, and how we utilized this newfound knowledge to develop an OpenSource-ready, completely decentralized passion-project.
 
 ## IPFS
-Here goes an explanation of what IPFS truly is, in the eyes of the researcher (i.e. us!)
+Here goes an explanation of what IPFS truly is, in the eyes of the researcher (i.e. us!). ***Yoav***
 
 ## Development
 ### Original Project Plan
