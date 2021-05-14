@@ -83,7 +83,8 @@ The purpose of the demo is to demonstrate the communication of IPFS nodes on the
  b. Sender node uploads a file, informing the Server node, <br>
  c. Reciever node queries the Server node for file, <br>
  d. Server node returns reference and location of file to Reciever node, <br>
- e. Reciever node requests file at given location, f. Sender node returns request transfers file to Reciever node)
+ e. Reciever node requests file at given location, <br>
+ f. Sender node returns, request transfers file to Reciever node)
 
 ### Node types
 
