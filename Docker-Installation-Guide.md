@@ -75,6 +75,6 @@ docker-compose version
 After installing everything above, and checking each installs validity, you are ready to compose our application-demo on Linux!
 
 ## References
-[Docker Engine](https://docs.docker.com/engine/install/ubuntu/)
-[Docker Machine](https://docs.docker.com/machine/install-machine/)
-[Docker Compose](https://docs.docker.com/compose/install/)
+[Docker Engine](https://docs.docker.com/engine/install/ubuntu/) <br>
+[Docker Machine](https://docs.docker.com/machine/install-machine/) <br>
+[Docker Compose](https://docs.docker.com/compose/install/) <br>
