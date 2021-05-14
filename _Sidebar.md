@@ -8,7 +8,7 @@
 [project report]: https://github.com/yoavweber/PGFS/wiki/Project-Report
 [implementing search]: https://github.com/yoavweber/PGFS/wiki/Implementing-Search
 ### Guides
-[Docker Installation Guide](dockerinstall)
+[Docker Installation Guide][dockerinstall]
 
 [dockerinstall]: https://github.com/yoavweber/PGFS/wiki/Docker-Installation-Guide
 ### Project Process Documents
