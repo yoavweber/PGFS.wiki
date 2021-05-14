@@ -76,11 +76,8 @@ If a node started by running main.go does not have a repo initialized, one is in
 
 The purpose of the demo is to demonstrate the communication of IPFS nodes on the same private network, using a forked version of go-ipfs called [go-pgfs]([https://github.com/yoavweber/go-pgfs](https://github.com/yoavweber/go-pgfs)). This demo consists of a composed docker instance with 3 containers. One acting as the &quot;server&quot; or bootstrap, another as a file &quot;sender&quot;, or rather uploader, referencing the file, and a &quot;receiver&quot; node to act as the file query recipient. The demo showcases the changes in the go-pgfs repository, as well as demonstrating file sharing and how inbound and outbound connections are established to achieve this. The structure of the network looks like this upon runtime:
 
-***IMAGES OF DEMO NODES AND RELATIONS GONNA GO HERE***
+![ClassRelationDiagram](https://user-images.githubusercontent.com/60131869/118241204-2e52ac80-b49c-11eb-95d3-0fe605da64d2.png)
 
-| a | b | c |
-| --- | --- | --- |
-| d | e | f |
 
 (a. Sender and Reciever node establishes a connection with Server node, <br>
  b. Sender node uploads a file, informing the Server node, <br>
@@ -108,11 +105,12 @@ It is preferable that the node does not try to query the file before it is uploa
 
 To be able to run our code as separate nodes in a controlled and isolated way we have utilized docker. Dockeraztion of the code repo allows us to save the code as images. These images reflect a particular state of the repo, meaning we can create multiple images each serving a different purpose in the demonstration. The dockerfile configuration in use is standard:
 
-***IMAGE OF DOCKERFILE IS GONNA GO HERE***
-
-***IMAGE OF DOCKER COMPOSE IS GONNA GO HERE***
+![DockerFile](https://user-images.githubusercontent.com/60131869/118241231-34e12400-b49c-11eb-9e58-5cc3c98fae91.png)
 
 The docker first defines a lightweight linux instance called Alpine to use as the code environment. After which it installs the needed packages onto the Alpine instance. It then defines the working directory and populates the module cache. It downloads all the necessary dependencies and build&#39;s the main.go file, before running main.
+
+The docker-compose-file for demo is initiated like this: <br>
+![DockerCompose](https://user-images.githubusercontent.com/60131869/118241224-327eca00-b49c-11eb-88b1-7f5f7ee2dfba.png)
 
 Docker compose allows us to run these images as containers simultaneously. In the docker-compose.yml file we can define helpful things that determine how this environment is run. In our docker compose file we define 3 nodes serving our demonstration purposes. For each of the service we also define build configuration, something which is not used in the demonstration as images are gathered from docker hub, but something might be of use later. We also define the port set up of each of the services, exposing and binding a port for each of them, allowing for communication outside of the network. This also is commented out as our demonstration contains only local communication between the 3 containers.
 
