@@ -1,6 +1,4 @@
 # PGFS Project Report
-## Abstract
-Short summary of the conclusion!
 ## Introduction
 The world of Cloud Technologies is vast and contain prospects and concepts geared towards the future of computing. Today, Cloud Technologies are used for many purposes, many of which you most probably interact with multiple times per day. **CAN MAYBE ADD SOME MORE EXTRAVAGANT BS HERE** <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 For the spring semester of PROG2005 - Cloud Technologies, we were tasked with issuing and solving problems within the realm of Cloud Technologies as a project. The group chose a topic that is forward-thinking, and most probably, in 10 years, will be a part of your daily life. Decentralization is a crucial step we must take to make sure the internet stays private and accessible. <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
