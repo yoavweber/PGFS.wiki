@@ -1,14 +1,3 @@
-Welcome to the PGFS wiki!
-
-
-Goal:
-create a IPFS storage system that is capable to retrieve the IGC file base on the content writer name.
-
-* The system would only accept IGC file
-* The user would be able to retrieve the files based on the name of the file creator
-* The system should be dockerize 
-
-
-
-First Sprint:
-1. Create a script that pushes and retrieve nodes with the IPFS 
+# Welcome to the PGFS (ParaGliding File System) wiki!
+![randomLogo](https://user-images.githubusercontent.com/60131869/118249282-8b069500-b4a5-11eb-872a-39df30b71b0a.png) <br>
+In this wiki you will find relevant information and content based on the PGFS-application and its development! <br> There are also project reports featured in this wiki, in relation to the PROG2005 - "Cloud Technologies" - project for Spring 2021.
