@@ -39,11 +39,11 @@ For this project, a high focus on collaboration has been prioritized. For every 
 ### Forked go-ipfs
 
 **Yoav will write this part**
+
 #### go-pgfs file format restriction
 
 #### go-pgfs search function
-
-**Could just talk short about what this is, and reference the report in wiki**
+Could just talk short about what this is, and reference the report in wiki
 
 
 ### Dependencies
