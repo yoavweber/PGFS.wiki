@@ -48,7 +48,7 @@ The project is written in the Golang (Go) programming language, and as a result 
 
 #### IPFS
 
-IPFS is the backbone of this project. The IPFS protocol allows us to create decentralized networks of file systems. We use the Go implementation called go-ipfs, found at [go-ipfs](https://github.com/ipfs/go-ipfs). We also utilize a specialized version of this repository. This can be found at [go-pgfs](https://github.com/yoavweber/go-pgfs) , where all dependencies from the original library of go-ipfs is kept. With go-ipfs we can access the functionalities of IPFS such as; node creation, content sending &amp; receiving, peer communication, etc. just as through the CLI. With go-pgfs we are able to limit the file transfer to a specialized file-format.
+IPFS is the backbone of this project. The IPFS protocol allows us to create decentralized networks of file systems. We use the Go implementation called go-ipfs, found at [go-ipfs](https://github.com/ipfs/go-ipfs). We also utilize a specialized version of this repository. This can be found at [go-pgfs](https://github.com/yoavweber/go-pgfs) , where all dependencies from the original library of go-ipfs are kept. With go-ipfs we can access the functionalities of IPFS such as; node creation, content sending &amp; receiving, peer communication, etc. just as through the CLI. With go-pgfs we are able to limit the file transfer to a specialized file-format.
 
 #### IGC parser (to be implemented)
 
@@ -74,7 +74,7 @@ If a node started by running main.go does not have a repo initialized, one is in
 
 ### Demo
 
-The purpose of the demo is to demonstrate the communication of IPFS nodes on the same private network, using a forked version of go-ipfs called [go-pgfs]([https://github.com/yoavweber/go-pgfs](https://github.com/yoavweber/go-pgfs)). This demo consists of a composed docker instance with 3 containers. One acting as the &quot;server&quot; or bootstrap, another as a file &quot;sender&quot;, or rather uploader, referencing the file, and a &quot;receiver&quot; node to act as the file query recipient. The demo showcases the changes in the go-pgfs repository, as well as demonstrating file sharing and how inbound and outbound connections are established to achieve this. The structure of the network looks like this upon runtime:
+The purpose of the demo is to demonstrate the communication of IPFS nodes on the same private network, using a forked version of go-ipfs called [go-pgfs]([https://github.com/yoavweber/go-pgfs](https://github.com/yoavweber/go-pgfs)). This demo consists of a composed docker instance with 3 containers. One acting as the &quot;server&quot; or bootstrap, another as a file &quot;sender&quot;, or rather host, referencing the file, and a &quot;receiver&quot; node to act as the file query recipient. The demo showcases the changes in the go-pgfs repository, as well as demonstrating file sharing and how inbound and outbound connections are established to achieve this. The structure of the network looks like this upon runtime:
 
 ![ClassRelationDiagram](https://user-images.githubusercontent.com/60131869/118241204-2e52ac80-b49c-11eb-95d3-0fe605da64d2.png)
 
