@@ -127,11 +127,11 @@ This project requires golang and docker to be installed on your machine. To run 
 
 ## Further Development
 
-With plans to continue development on the open source, there are still features to be implemented before it can be considered a publicly available service, something which the teams wishes to eventually achieve.
+With plans to continue development on the open source, there are still features to be implemented before it can be considered a publicly available service, something which the team wishes to eventually achieve.
 
 ### PGFS search
 
-To allow for a more useable application, the team needs to develop an efficient, and keeping to the theme, decentralized way to query for specific data. After the initial project period, the team plans to investigate implementing the search functionality following a scientific paper describing this problem. The search API could be implemented as a more generic open-source repository, allowing other projects to use it as well.
+To allow for a more useable application, the team needs to develop an efficient, and keeping with the theme, decentralized way to query for specific data. After the initial project period, the team plans to investigate implementing the search functionality following a scientific paper describing this problem. This is further described within the Search Report within the project wiki. The search API could be implemented as a more generic open-source repository, allowing other projects to use it as well.
 
 ### GUI
 
