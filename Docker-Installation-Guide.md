@@ -1,5 +1,5 @@
 # Docker Quick Installation Guide
-For properly running this project, you need docker and its packages installed. This document is explaining how to actually download docker correctly for multiple operating systems. This guide serves as a guide to run our demo.
+For properly running this project and its demo, you need docker and its packages installed. This document is explaining how to actually download docker correctly for multiple operating systems. This guide serves as a guide to run our demo.
 ## Windows and macOS
 For Windows and macOS, you need to download the docker desktop-application. Both of these platforms have the easiest form of docker-installation. If you are natively running Windows or macOS, this is by far the easiest setup for docker. All you need to do, is to install the docker desktop-application. This application comes complete with an interactive GUI, as well as CLI-application packed in with the install. The distribution-files for the docker desktop-application can be found on [this page](https://docs.docker.com/get-docker/) in the official docker documentation. If you have this installed, you are set to run docker and its corresponding packages. You can now run our latest docker-compose-file!
 
