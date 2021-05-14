@@ -122,7 +122,7 @@ This project requires golang and docker to be installed on your machine. To run 
 
 
 ## Conclusion
-
+The project has been a great success. For this group, the learning outcome from this project-approach has improved our developer-skills, and improved knowledge of concepts within cloud technologies greatly. Of nature, this project has had more of a research-centric approach to practical solutions aimed towards the future of cloud-based solutions. Taking the completely decentralized approach. ____
 
 
 <br>Authored by<br>
