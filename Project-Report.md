@@ -39,6 +39,12 @@ For this project, a high focus on collaboration has been prioritized. For every 
 ### Forked go-ipfs
 
 **Yoav will write this part**
+#### go-pgfs file format restriction
+
+#### go-pgfs search function
+
+**Could just talk short about what this is, and reference the report in wiki**
+
 
 ### Dependencies
 
@@ -120,6 +126,8 @@ Docker compose allows us to run these images as containers simultaneously. In th
 This project requires golang and docker to be installed on your machine. To run the demo from your local IDE, create a new project of a cloned/forked version of the project. Open a terminal at the location of your local project repository. Make sure you have the latest images available by calling &quot;docker compose pull&quot;. When the latest version of the images has been pulled you can run the demo by calling &quot;docker compose up&quot;. After all the containers have finished their execution, don&#39;t forget to clean up your docker environment by calling &quot;docker compose down&quot;. A guide on how to run the demo on a ubuntu instance can be found in the project repo wiki.
 
 ## Further Development
+
+### GUI
 
 ### PGFS search
 
