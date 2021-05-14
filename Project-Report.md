@@ -127,11 +127,15 @@ This project requires golang and docker to be installed on your machine. To run 
 
 ## Further Development
 
-### GUI
+With plans to continue development on the open source, there are still features to be implemented before it can be considered a publicly available service, something which the teams wishes to eventually achieve.
 
 ### PGFS search
 
+To allow for a more useable application, the team needs to develop an efficient, and keeping to the theme, decentralized way to query for specific data. After the initial project period, the team plans to investigate implementing the search functionality following a scientific paper describing this problem. The search API could be implemented as a more generic open-source repository, allowing other projects to use it as well.
 
+### GUI
+
+For this service to become useable by the general userbase, a GUI would have to be implemented to fit the backend functionalities. The team has not yet decided what language the frontend will be written in, but what is certain is that it will be a mobile application. What the team has in mind is to create a graphical interface which a user can use to upload them .igc files and search after other people’s files in the network. In later development a more streamlined way to retrieve the .igc files after the flight is over could be thought about.  A way to graph the available .igc files in an intuitive way should also be considered.
 
 ## Conclusion
 The project has been a great success. For this group, the learning outcome from this project-approach has improved our developer-skills, and improved knowledge of concepts within cloud technologies greatly. Of nature, this project has had more of a research-centric approach to practical solutions aimed towards the future of cloud-based solutions. Taking the completely decentralized approach. ____
