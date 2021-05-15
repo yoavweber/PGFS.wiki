@@ -4,7 +4,7 @@ The world of Cloud Technologies is vast and contain prospects and concepts geare
 For the spring semester of PROG2005 - Cloud Technologies, we were tasked with issuing and solving problems within the realm of Cloud Technologies as a project. The group chose a topic that is forward-thinking, and most probably, in 10 years, will be a part of your daily life. Decentralization is a crucial step we must take to make sure the internet stays private and accessible. <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
 IPFS is a protocol which aims to decentralize file sharing. Keeping with the theme of decentralization, the group wanted to create a new application for a specific group that utilized this protocol. That way, we could create a new, future-proof, program that does not rely on third-parties or big corporations. Decentralization is about collaboration, and the networks built upon the prospect of this topic, grow with its users. <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; We set out to expand our knowledge and explore decentralization with IPFS, developing an application which utilizes this protocol. This project report serves as documentation of how the project was executed. It is a demonstration of our grasp within this new concept, and how we utilized this technology to develop an OpenSource-ready, completely decentralized project.
 
-## IPFS
+## IPFS(Delete)
 
 Here goes an explanation of what IPFS truly is, in the eyes of the researcher (i.e. us!). ***Yoav***
 Points you can mention:
