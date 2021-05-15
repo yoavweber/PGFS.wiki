@@ -30,7 +30,7 @@ The main advantages of DHTs are decentralization, fault tolerance, and scalabili
 #### Block Exchange
 The file-sharing system Bittorrent is able to successfully coordinate the transfer of data between millions of nodes by relying on an innovative data exchange protocol, however, it is limited to the torrent ecosystem. IPFS implements a generalized version of this protocol called BitSwap, which operates as a marketplace for any type of data.
 
-#### Markle DAG
+#### Merkle DAG
 A Merkle DAG is a blend of a Merkle Tree and a Directed Acyclic Graph (DAG).
 * Merkle tree: A tree in which every leaf node is labeled with the cryptographic hash of a data block, and every non-leaf node is labeled with the cryptographic hash of the labels of its child nodes. Merkle trees ensure that data blocks exchanged on p2p networks are correct, undamaged, and unaltered. This verification is done by organizing data blocks using cryptographic hash functions.
 * DAG: A directed graph with no directed cycles. There is no path in the graph to get back to that initial vertex, a simple example of a DAG is a family tree.
