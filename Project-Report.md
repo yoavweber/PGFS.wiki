@@ -142,10 +142,3 @@ For this service to become useable by the general userbase, a GUI would have to 
 
 ## Conclusion
 The project has been a great success. For this group, the learning outcome from this project-approach has improved our general developer-skills, as well as improving our knowledge of various concepts within cloud technologies greatly. Of nature, this project has had more of a research-centric approach, and the research has helped us in developing our program with its advanced features. Keeping the theme of complete decentralization came with its own set of challenges. As time was short, and much had to be done, we did not implement everything we wished for this program. Developing all desired functionality is a gargantuan task, and takes way more time than the project time-scope to accomplish. At this point, we are sure that we have a firm grasp on where the program is heading next, and we are aiming to further develop these features in the near future. This repository will eventually be available to OpenSource as well. ***rewrite this a lil***
-
-
-<br>Authored by<br>
-<b>Yoav Weber</b><br>
-<b>Milosz Antoni Wudarczyk</b><br>
-<b>Kristian Amundsen Øhman-Norén</b><br>
-2021, Norwegian University of Science and Technology
