@@ -5,11 +5,46 @@ For the spring semester of PROG2005 - Cloud Technologies, we were tasked with is
 IPFS is a protocol which aims to decentralize file sharing. Keeping with the theme of decentralization, the group wanted to create a new application for a specific group that utilized this protocol. That way, we could create a new, future-proof, program that does not rely on third-parties or big corporations. Decentralization is about collaboration, and the networks built upon the prospect of this topic, grow with its users. <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; We set out to expand our knowledge and explore decentralization with IPFS, developing an application which utilizes this protocol. This project report serves as documentation of how the project was executed. It is a demonstration of our grasp within this new concept, and how we utilized this technology to develop an OpenSource-ready, completely decentralized project.
 
 ## IPFS
+
 Here goes an explanation of what IPFS truly is, in the eyes of the researcher (i.e. us!). ***Yoav***
 Points you can mention:
 * What is IPFS generally? In a general sense "this is ipfs and it does this and this, which is positive for this and this"
 * IPFS Nodes - how do they communicate and interact with each other?
 * Decentralization - How does IPFS implement decentralization in its libraries? Write on a theoretical level
+
+## IPFS
+IPFS is a distributed system for storing and accessing files, websites, applications, and data. In today's internet, content is stored in servers, and in order to ask for this content, we need to provide the content location to the browser. This is called location addressing. IPFS works in a different way, it is content-based addressing, meaning the user would ask for the file, and the network would know how to retrieve it. Instead of asking one server for a file, IPFS asks a lot of different nodes in the network who has the file.
+
+The decentralized aspect of IPFS has a few major advantages:
+
+1. **Supports resilient internet**: On today's internet, If your server crashes, the content is lost. In the IPFS network, as long as one node in the network would have the content, it would be available for other nodes.
+2. **Makes it harder to censor content**: Because files on IPFS can come from many places, it's harder for anyone (whether they're states, corporations, or someone else) to block things.
+3. **Can speed up the web when you're far away or disconnected**: If you can retrieve a file from someone nearby instead of hundreds or thousands of miles away, you can often get it faster. This is especially valuable if your community is networked locally but doesn't have a good connection to the wider internet.
+
+
+### IPFS components
+
+#### Content addressing
+Every piece of content that uses the IPFS protocol has a content identifier or CID, that is its hash. The hash is unique to the content that it came from, even though it may look short compared to the original content. 
+
+#### Libp2p
+A modular system of protocols, specifications, and libraries that enable the development of peer-to-peer network applications. A peer-to-peer network is one in which the peers communicate with each other directly an equal participants. 
+This is in direct contrast to the traditional client-server model, where a privileged central server may provide services to many client programs on the network. These client programs usually do not communicate with each other; they communicate only with the central server.
+
+
+#### Distributed Hash Tables(DHT)
+A hash table is a data structure that stores information as key/value pairs. In distributed hash tables (DHT) the data is spread across a network of computers, and efficiently coordinated to enable efficient access and lookup between nodes. 
+The main advantages of DHTs are decentralization, fault tolerance, and scalability. Nodes do not require central coordination, the system can function reliably even when nodes fail or leave the network, and DHTs can scale to accommodate millions of nodes.
+
+#### Block Exchange
+The file-sharing system Bittorrent is able to successfully coordinate the transfer of data between millions of nodes by relying on an innovative data exchange protocol, however, it is limited to the torrent ecosystem. IPFS implements a generalized version of this protocol called BitSwap, which operates as a marketplace for any type of data.
+
+#### Markle DAG
+A Merkle DAG is a blend of a Merkle Tree and a Directed Acyclic Graph (DAG).
+* Merkle tree: A tree in which every leaf node is labeled with the cryptographic hash of a data block, and every non-leaf node is labeled with the cryptographic hash of the labels of its child nodes. Merkle trees ensure that data blocks exchanged on p2p networks are correct, undamaged, and unaltered. This verification is done by organizing data blocks using cryptographic hash functions.
+* DAG: A directed graph with no directed cycles. There is no path in the graph to get back to that initial vertex, a simple example of a DAG is a family tree.
+
+A Merkle DAG is basically a data structure where hashes are used to reference data blocks and objects in a DAG. This creates several useful features: all content on IPFS can be uniquely identified since each data block has a unique hash.
 
 ## Development
 ### Original Project Plan
