@@ -1,7 +1,8 @@
 ## General Infomation
-- This wiki-page is meant for development purposes, and contains info about how a developer would deploy and set up a private IPFS-network. This is included based on major parts of the project surrounded itself in familiarizing with IPFS. This is a massive part of the research-process in relation to this project! This information will eventually become redundant, as the program will be initiated with right variables through code, and then dockerized. This wiki-pages serves as a helping hand for initializing IPFS/PGFS on a developers computer manually.
+- This page is now deprecated. This process is now completely dockerized within each node-container.
+- This wiki-page is meant for development purposes, and contains info about how a developer would deploy and set up a private IPFS-network. This is included based on major parts of the project surrounded itself in familiarizing with IPFS. This is a part of the research-process in relation to this project! This information is now redundant, as the program is now initiated with right variables and setup through code, in combination with docker. This wiki-pages serves as a helping hand for initializing a fresh IPFS private network, from scratch on a developers computer.
 - This file is created before program is finished and dockerized.
-- <b> Important Update: </b> This page is now deprecated. This process has been dockerized in the main repository, with the "Dockerfile"-file.  <br><b>This wiki-page exists for project development- and documentation-purposes.</b>
+  <br><b>This wiki-page exists for project development- and documentation-purposes.</b>
 
 IPFS-related ports
 ```
@@ -100,7 +101,7 @@ and within the "Addresses"-variable, you should find an address that looks somet
 ```
 ipfs bootstrap add /ip4/<your IP address>/tcp/4001/ipfs/<peer identity hash>
 ```
-In the case of the project main bootstrap, this is what it looks like:
+In the case of the project main bootstrap deployed to an OpenStack Ubuntu-instance (used for testing remote functionality), this is what it looks like:
 ```
 ipfs bootstrap add /ip4/10.212.139.99/tcp/4001/ipfs/12D3KooWJ9Rc8fUUkjSmCm1yUibKuB6uXyNAn47MJF1ZbbT27frP
 ```
@@ -108,7 +109,7 @@ This bootstrap (server-node) is deployed on OpenStack within the NTNU-network. <
 After adding your own bootstrap, or the main project-bootstrap, you should be good to go!
 
 ### Step 5: Running the network
-First, to run the program, you should force it to be private. This is done by running the command:
+First, to run the program, you should force IPFS to be private. This is done by running the command:
 ```
 export LIBP2P_FORCE_PNET=1
 ```
