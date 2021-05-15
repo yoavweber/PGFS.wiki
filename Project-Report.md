@@ -75,13 +75,16 @@ For this project, a high focus on collaboration has been prioritized. For every 
 ## Implementation
 
 ### Forked go-ipfs
+Since our private IPFS network had different requirements from the original IPFS network, we needed to modify the IPFS implementation.
+To do so, we [forked](https://github.com/yoavweber/go-pgfs) the IPFS repository.
 
-**Yoav will write this part**
 
 #### go-pgfs file format restriction
+Since our network should only allow the `.igc` files and directory, we restricted the network to only allow the upload of this type of file, or directories containing those files.
+To do so, we started to investigate the IPFS source code. We found that IPFS source code has a directory in which all of the [API functions are written](https://github.com/ipfs/go-ipfs/tree/master/core/coreapi). We found the add command which adding the file to the file system and restricted it to allow only `.igc` files.
 
 #### go-pgfs search function
-Could just talk short about what this is, and reference the report in wiki
+Another part of the task was to implement a search on our private IPFS network. We did not manage to do so. A detailed explanation of the working process and the future steps can be found in [Search Implementation Report](https://github.com/yoavweber/PGFS/wiki/Implementing-Search) in the wiki.
 
 
 ### Dependencies
